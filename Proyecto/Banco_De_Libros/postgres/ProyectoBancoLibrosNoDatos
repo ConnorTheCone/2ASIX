@@ -1,0 +1,607 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict p7vCqiaAbahbi2eot2ufsCSmyGnzGpfxdD4waw8ax7M2PWIIiweiatNcrb5QMCk
+
+-- Dumped from database version 17.9 (Debian 17.9-0+deb13u1)
+-- Dumped by pg_dump version 17.9 (Debian 17.9-0+deb13u1)
+
+-- Started on 2026-06-12 13:32:06 CEST
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 217 (class 1259 OID 17762)
+-- Name: Alumno; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Alumno" (
+    "codigoCurso" text,
+    nombre text,
+    "primerApellido" text,
+    "segundoApellido" text,
+    "NIA" integer NOT NULL,
+    telefono1 integer,
+    telefono2 integer,
+    telefono3 integer,
+    email1 text,
+    email2 text,
+    "codigoGrupo" text
+);
+
+
+ALTER TABLE public."Alumno" OWNER TO postgres;
+
+--
+-- TOC entry 218 (class 1259 OID 17767)
+-- Name: Asignatura; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Asignatura" (
+    "codigoAsignatura" text NOT NULL,
+    "codigoCurso" text NOT NULL,
+    "nombreAsignatura" text,
+    "esOptativa" boolean NOT NULL
+);
+
+
+ALTER TABLE public."Asignatura" OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 17773)
+-- Name: Curso; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Curso" (
+    "codigoCurso" text NOT NULL,
+    "nombreCurso" text
+);
+
+
+ALTER TABLE public."Curso" OWNER TO postgres;
+
+--
+-- TOC entry 220 (class 1259 OID 17778)
+-- Name: Docente; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Docente" (
+    "codigoDocente" integer NOT NULL,
+    nombre text,
+    "primerApellido" text,
+    "segundoApellido" text
+);
+
+
+ALTER TABLE public."Docente" OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 17783)
+-- Name: Docente_codigoDocente_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public."Docente_codigoDocente_seq"
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public."Docente_codigoDocente_seq" OWNER TO postgres;
+
+--
+-- TOC entry 3508 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: Docente_codigoDocente_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public."Docente_codigoDocente_seq" OWNED BY public."Docente"."codigoDocente";
+
+
+--
+-- TOC entry 222 (class 1259 OID 17784)
+-- Name: Ejemplar; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Ejemplar" (
+    "codigoEjemplar" integer NOT NULL,
+    "ISBN" text NOT NULL,
+    "estadoEjemplar" text,
+    "codigoPack" text,
+    "codigoEstado" integer
+);
+
+
+ALTER TABLE public."Ejemplar" OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 17789)
+-- Name: Ejemplar_codigoEjemplar_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public."Ejemplar_codigoEjemplar_seq"
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public."Ejemplar_codigoEjemplar_seq" OWNER TO postgres;
+
+--
+-- TOC entry 3509 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: Ejemplar_codigoEjemplar_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public."Ejemplar_codigoEjemplar_seq" OWNED BY public."Ejemplar"."codigoEjemplar";
+
+
+--
+-- TOC entry 224 (class 1259 OID 17790)
+-- Name: EstadoEjemplar; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."EstadoEjemplar" (
+    "codigoEstado" integer NOT NULL,
+    "nombreEstado" text,
+    "descripcionEstado" text
+);
+
+
+ALTER TABLE public."EstadoEjemplar" OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 17795)
+-- Name: EstadoLibro_codigoEstado_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public."EstadoLibro_codigoEstado_seq"
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public."EstadoLibro_codigoEstado_seq" OWNER TO postgres;
+
+--
+-- TOC entry 3510 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: EstadoLibro_codigoEstado_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public."EstadoLibro_codigoEstado_seq" OWNED BY public."EstadoEjemplar"."codigoEstado";
+
+
+--
+-- TOC entry 226 (class 1259 OID 17796)
+-- Name: Grupo; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Grupo" (
+    "codigoCurso" text NOT NULL,
+    "nombreGrupo" text,
+    "codigoGrupo" text NOT NULL
+);
+
+
+ALTER TABLE public."Grupo" OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 17801)
+-- Name: Libro; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Libro" (
+    "ISBN" text NOT NULL,
+    "nombreLibro" text,
+    editorial text,
+    "ISBNLibroPrincipal" text,
+    portada bytea,
+    "codigoAsignatura" text,
+    "codigoCurso" text
+);
+
+
+ALTER TABLE public."Libro" OWNER TO postgres;
+
+--
+-- TOC entry 228 (class 1259 OID 17806)
+-- Name: PackLibros; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."PackLibros" (
+    "codigoPack" text NOT NULL,
+    "codigoEjemplar" integer,
+    "nombrePack" text
+);
+
+
+ALTER TABLE public."PackLibros" OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 17811)
+-- Name: Prestamo; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public."Prestamo" (
+    "NIA" integer NOT NULL,
+    "codigoPack" text NOT NULL,
+    "codigoDocente" integer NOT NULL,
+    "estadoDevolucion" text,
+    "fechaInicioPrestamo" date,
+    "fechaFinPrestamo" date
+);
+
+
+ALTER TABLE public."Prestamo" OWNER TO postgres;
+
+--
+-- TOC entry 3312 (class 2604 OID 17816)
+-- Name: Docente codigoDocente; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Docente" ALTER COLUMN "codigoDocente" SET DEFAULT nextval('public."Docente_codigoDocente_seq"'::regclass);
+
+
+--
+-- TOC entry 3313 (class 2604 OID 17817)
+-- Name: Ejemplar codigoEjemplar; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Ejemplar" ALTER COLUMN "codigoEjemplar" SET DEFAULT nextval('public."Ejemplar_codigoEjemplar_seq"'::regclass);
+
+
+--
+-- TOC entry 3314 (class 2604 OID 17818)
+-- Name: EstadoEjemplar codigoEstado; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."EstadoEjemplar" ALTER COLUMN "codigoEstado" SET DEFAULT nextval('public."EstadoLibro_codigoEstado_seq"'::regclass);
+
+
+--
+-- TOC entry 3490 (class 0 OID 17762)
+-- Dependencies: 217
+-- Data for Name: Alumno; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Alumno" ("codigoCurso", nombre, "primerApellido", "segundoApellido", "NIA", telefono1, telefono2, telefono3, email1, email2, "codigoGrupo") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3491 (class 0 OID 17767)
+-- Dependencies: 218
+-- Data for Name: Asignatura; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Asignatura" ("codigoAsignatura", "codigoCurso", "nombreAsignatura", "esOptativa") FROM stdin;
+MAT	1ESO	Matematicas	f
+\.
+
+
+--
+-- TOC entry 3492 (class 0 OID 17773)
+-- Dependencies: 219
+-- Data for Name: Curso; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Curso" ("codigoCurso", "nombreCurso") FROM stdin;
+1ESO	1ESO
+2ESO	2ESO
+3ESO	3ESO
+4ESO	4ESO
+\.
+
+
+--
+-- TOC entry 3493 (class 0 OID 17778)
+-- Dependencies: 220
+-- Data for Name: Docente; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Docente" ("codigoDocente", nombre, "primerApellido", "segundoApellido") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3495 (class 0 OID 17784)
+-- Dependencies: 222
+-- Data for Name: Ejemplar; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Ejemplar" ("codigoEjemplar", "ISBN", "estadoEjemplar", "codigoPack", "codigoEstado") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3497 (class 0 OID 17790)
+-- Dependencies: 224
+-- Data for Name: EstadoEjemplar; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."EstadoEjemplar" ("codigoEstado", "nombreEstado", "descripcionEstado") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3499 (class 0 OID 17796)
+-- Dependencies: 226
+-- Data for Name: Grupo; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Grupo" ("codigoCurso", "nombreGrupo", "codigoGrupo") FROM stdin;
+1ESO	B	B
+1ESO	C	C
+\.
+
+
+--
+-- TOC entry 3500 (class 0 OID 17801)
+-- Dependencies: 227
+-- Data for Name: Libro; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Libro" ("ISBN", "nombreLibro", editorial, "ISBNLibroPrincipal", portada, "codigoAsignatura", "codigoCurso") FROM stdin;
+123456	Calculo Basico	Publicadores1	\N	\N	MAT	1ESO
+\.
+
+
+--
+-- TOC entry 3501 (class 0 OID 17806)
+-- Dependencies: 228
+-- Data for Name: PackLibros; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."PackLibros" ("codigoPack", "codigoEjemplar", "nombrePack") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3502 (class 0 OID 17811)
+-- Dependencies: 229
+-- Data for Name: Prestamo; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public."Prestamo" ("NIA", "codigoPack", "codigoDocente", "estadoDevolucion", "fechaInicioPrestamo", "fechaFinPrestamo") FROM stdin;
+\.
+
+
+--
+-- TOC entry 3511 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: Docente_codigoDocente_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public."Docente_codigoDocente_seq"', 1, false);
+
+
+--
+-- TOC entry 3512 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: Ejemplar_codigoEjemplar_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public."Ejemplar_codigoEjemplar_seq"', 1, false);
+
+
+--
+-- TOC entry 3513 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: EstadoLibro_codigoEstado_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public."EstadoLibro_codigoEstado_seq"', 1, false);
+
+
+--
+-- TOC entry 3316 (class 2606 OID 17821)
+-- Name: Alumno Alumno_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Alumno"
+    ADD CONSTRAINT "Alumno_pkey" PRIMARY KEY ("NIA");
+
+
+--
+-- TOC entry 3318 (class 2606 OID 17823)
+-- Name: Asignatura Asignatura_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Asignatura"
+    ADD CONSTRAINT "Asignatura_pkey" PRIMARY KEY ("codigoCurso", "codigoAsignatura");
+
+
+--
+-- TOC entry 3320 (class 2606 OID 17825)
+-- Name: Curso Curso_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Curso"
+    ADD CONSTRAINT "Curso_pkey" PRIMARY KEY ("codigoCurso");
+
+
+--
+-- TOC entry 3322 (class 2606 OID 17827)
+-- Name: Docente Docente_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Docente"
+    ADD CONSTRAINT "Docente_pkey" PRIMARY KEY ("codigoDocente");
+
+
+--
+-- TOC entry 3324 (class 2606 OID 17891)
+-- Name: Ejemplar Ejemplar_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Ejemplar"
+    ADD CONSTRAINT "Ejemplar_pkey" PRIMARY KEY ("codigoEjemplar", "ISBN");
+
+
+--
+-- TOC entry 3326 (class 2606 OID 17831)
+-- Name: EstadoEjemplar EstadoLibro_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."EstadoEjemplar"
+    ADD CONSTRAINT "EstadoLibro_pkey" PRIMARY KEY ("codigoEstado");
+
+
+--
+-- TOC entry 3328 (class 2606 OID 17833)
+-- Name: Grupo Grupo_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Grupo"
+    ADD CONSTRAINT "Grupo_pkey" PRIMARY KEY ("codigoCurso", "codigoGrupo");
+
+
+--
+-- TOC entry 3330 (class 2606 OID 17893)
+-- Name: Libro Libro_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Libro"
+    ADD CONSTRAINT "Libro_pkey" PRIMARY KEY ("ISBN");
+
+
+--
+-- TOC entry 3332 (class 2606 OID 17837)
+-- Name: PackLibros PackLibros_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."PackLibros"
+    ADD CONSTRAINT "PackLibros_pkey" PRIMARY KEY ("codigoPack");
+
+
+--
+-- TOC entry 3334 (class 2606 OID 17839)
+-- Name: Prestamo Prestamo_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Prestamo"
+    ADD CONSTRAINT "Prestamo_pkey" PRIMARY KEY ("codigoPack", "NIA");
+
+
+--
+-- TOC entry 3335 (class 2606 OID 17840)
+-- Name: Alumno Cursa en; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Alumno"
+    ADD CONSTRAINT "Cursa en" FOREIGN KEY ("codigoGrupo", "codigoCurso") REFERENCES public."Grupo"("codigoGrupo", "codigoCurso") NOT VALID;
+
+
+--
+-- TOC entry 3337 (class 2606 OID 17894)
+-- Name: Ejemplar De un libro; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Ejemplar"
+    ADD CONSTRAINT "De un libro" FOREIGN KEY ("ISBN") REFERENCES public."Libro"("ISBN") NOT VALID;
+
+
+--
+-- TOC entry 3341 (class 2606 OID 17899)
+-- Name: Libro De una asignatura; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Libro"
+    ADD CONSTRAINT "De una asignatura" FOREIGN KEY ("codigoAsignatura", "codigoCurso") REFERENCES public."Asignatura"("codigoAsignatura", "codigoCurso") NOT VALID;
+
+
+--
+-- TOC entry 3338 (class 2606 OID 17850)
+-- Name: Ejemplar En un estado; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Ejemplar"
+    ADD CONSTRAINT "En un estado" FOREIGN KEY ("codigoEstado") REFERENCES public."EstadoEjemplar"("codigoEstado") NOT VALID;
+
+
+--
+-- TOC entry 3340 (class 2606 OID 17855)
+-- Name: Grupo Pertenece a curso; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Grupo"
+    ADD CONSTRAINT "Pertenece a curso" FOREIGN KEY ("codigoCurso") REFERENCES public."Curso"("codigoCurso") NOT VALID;
+
+
+--
+-- TOC entry 3342 (class 2606 OID 17860)
+-- Name: Prestamo Prestado por; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Prestamo"
+    ADD CONSTRAINT "Prestado por" FOREIGN KEY ("codigoDocente") REFERENCES public."Docente"("codigoDocente") NOT VALID;
+
+
+--
+-- TOC entry 3336 (class 2606 OID 17865)
+-- Name: Asignatura Se imparte en curso; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Asignatura"
+    ADD CONSTRAINT "Se imparte en curso" FOREIGN KEY ("codigoCurso") REFERENCES public."Curso"("codigoCurso") NOT VALID;
+
+
+--
+-- TOC entry 3343 (class 2606 OID 17870)
+-- Name: Prestamo Se presta a; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Prestamo"
+    ADD CONSTRAINT "Se presta a" FOREIGN KEY ("NIA") REFERENCES public."Alumno"("NIA") NOT VALID;
+
+
+--
+-- TOC entry 3344 (class 2606 OID 17875)
+-- Name: Prestamo Se presta un; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Prestamo"
+    ADD CONSTRAINT "Se presta un" FOREIGN KEY ("codigoPack") REFERENCES public."PackLibros"("codigoPack") NOT VALID;
+
+
+--
+-- TOC entry 3339 (class 2606 OID 17885)
+-- Name: Ejemplar enPack; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public."Ejemplar"
+    ADD CONSTRAINT "enPack" FOREIGN KEY ("codigoPack") REFERENCES public."PackLibros"("codigoPack") NOT VALID;
+
+
+-- Completed on 2026-06-12 13:32:06 CEST
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict p7vCqiaAbahbi2eot2ufsCSmyGnzGpfxdD4waw8ax7M2PWIIiweiatNcrb5QMCk
+
